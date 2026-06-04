@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>翊龙空天 · YilongSpace — 寻找共建者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c8a45c; --gold-light: #e8d5a3; --red: #c0392b;
+  --bg: #010108; --card: rgba(10, 10, 25, 0.85);
+  --text: #e0e0e0; --dim: #888;
+  --font-cn: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-en: 'Roboto Mono', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+html[lang="en"] { font-family: var(--font-en); }
+html[lang="zh-CN"] { font-family: var(--font-cn); }
+body { margin:0; background: var(--bg); color: var(--text); overflow-x:hidden; -webkit-font-smoothing: antialiased; }
+.hidden { display:none !important; }
+
+#galaxy { position:fixed; inset:0; z-index:0; pointer-events:none; will-change: transform; }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:100; background: rgba(1,1,8,0.8); backdrop-filter:blur(10px); border-bottom:1px solid rgba(200,164,92,0.2); }
+nav .container { display:flex; justify-content:space-between; align-items:center; height:60px; max-width:1200px; margin:0 auto; padding:0 15px; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--gold); letter-spacing:0.1em; }
+.logo svg { width:36px; height:36px; flex-shrink:0; }
+.logo-text { display:flex; flex-direction:column; line-height:1.2; }
+.logo-cn { font-size:1rem; }
+.logo-en { font-size:0.65rem; color:var(--dim); letter-spacing:0.2em; font-family: var(--font-en); }
+.lang-switch button { background:none; border:1px solid var(--gold); color:var(--gold); padding:4px 10px; cursor:pointer; border-radius:3px; font-size:0.75rem; }
+.lang-switch button:hover { background:var(--gold); color:#000; }
+
+.hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; padding:80px 15px 40px; }
+.hero h1 { font-size:clamp(2.2rem, 8vw, 4.5rem); font-weight:900; line-height:1.1; margin-bottom:10px; }
+.hero h1 span { color:var(--gold); display:block; }
+
+/* ★★★ 核心状态 ★★★ */
+.company-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 16px;
+  border: 1px solid rgba(200, 164, 92, 0.4);
+  border-radius: 20px;
+  background: rgba(200, 164, 92, 0.1);
+  backdrop-filter: blur(5px);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #4CAF50;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+.status-text {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.slogan-container { margin: 10px auto 20px; max-width: 900px; padding: 10px; }
+.slogan-text { font-family: 'Ma Shan Zheng', cursive; font-size: clamp(1.5rem, 5vw, 3.2rem); color: #f5e6c8; text-shadow: 0 0 10px rgba(200, 164, 92, 0.7), 0 0 20px rgba(200, 164, 92, 0.5); letter-spacing: 0.05em; }
+.sub-slogan { color:rgba(255,255,255,0.7); margin-top:5px; font-size:0.85rem; letter-spacing:0.1em; }
+
+.hacker-manifesto {
+  max-width: 800px; margin: 20px auto 30px; padding: 15px;
+  border: 1px solid rgba(200, 164, 92, 0.2); background: rgba(0,0,0,0.3);
+  text-align: left; font-family: 'Roboto Mono', monospace; font-size: 0.8rem; line-height: 1.6;
+}
+.hacker-manifesto ul { list-style: none; padding: 0; }
+.hacker-manifesto li::before { content: "> "; color: var(--gold); font-weight: bold; }
+.hacker-manifesto strong { color: #fff; }
+
+/* === 翊龙空天 · 全球英雄准则 === */
+.hero-principles {
+  max-width: 960px; margin: 0 auto 60px; padding: 25px 20px;
+  border: 1px solid rgba(120, 180, 255, 0.25);
+  background: linear-gradient(145deg, rgba(10, 15, 30, 0.95), rgba(15, 20, 40, 0.95));
+  border-radius: 12px; position: relative; overflow: hidden;
+}
+.hero-principles::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height: 4px;
+  background: linear-gradient(90deg, #78aaff, var(--gold), #78aaff);
+}
+.hero-principles h3 {
+  margin: 0 0 20px; font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.6rem; color: #8ab4f8; text-align: center;
+}
+.hero-principles .rule-tags {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin: 20px 0 24px;
+}
+.hero-principles .tag {
+  padding: 5px 12px; border-radius: 4px;
+  background: rgba(120, 180, 255, 0.1); border: 1px solid rgba(120, 180, 255, 0.3);
+  color: #aac8ff; font-size: 0.8rem; letter-spacing: 0.05em;
+}
+.hero-principles p { margin: 0 0 14px; line-height: 1.9; color: #ccc; font-size: 0.95rem; text-align: justify; }
+.hero-principles .climax { color: #fff; font-weight: 700; }
+.hero-principles .quote { text-align: center; margin-top: 20px; font-style: italic; color: var(--gold); font-size: 1rem; }
+
+/* ★★★ 致投资者的信 ★★★ */
+.investor-letter {
+  margin-top: 40px; padding: 20px; border: 1px solid rgba(200, 164, 92, 0.3); border-radius: 8px; background: rgba(20, 20, 40, 0.5);
+}
+.investor-letter h4 {
+  color: var(--gold); font-family: 'Ma Shan Zheng', cursive; font-size: 1.3rem; text-align: center; margin-bottom: 20px;
+}
+.investor-letter p {
+  color: #fff; font-size: 0.95rem; line-height: 1.9; text-align: justify; margin-bottom: 1.2em;
+}
+
+/* ★★★ 新增：时代窗口 · 紧急动员 ★★★ */
+.investor-letter + div {
+  margin-top: 40px; padding: 25px; border-left: 4px solid #c0392b; background: rgba(192, 57, 43, 0.1); border-radius: 0 8px 8px 0;
+}
+.investor-letter + div h4 {
+  color: #ff6b6b; font-family: 'Ma Shan Zheng', cursive; font-size: 1.3rem; margin-bottom: 15px; text-shadow: 0 0 10px rgba(255,107,107,0.5);
+}
+.investor-letter + div p {
+  color: #fff; font-size: 0.95rem; line-height: 1.9; text-align: justify; margin-bottom: 1.2em;
+}
+.investor-letter + div p strong {
+  color: #fff;
+}
+.investor-letter + div .final-pitch {
+  color: var(--gold); font-size: 1rem; line-height: 1.9; text-align: center; font-weight: bold; margin-top: 20px;
+}
+
+/* === 新增：高对比度岗位招聘板块 === */
+#new-job-section {
+  padding: 80px 15px; background: #000; position: relative; z-index: 2;
+}
+#new-job-section h2 {
+  font-family: 'Ma Shan Zheng', cursive; font-size: clamp(1.8rem, 5vw, 3.5rem);
+  color: #fff; text-align: center; margin-bottom: 20px; text-shadow: 0 0 15px rgba(255, 180, 0, 0.7);
+}
+#new-job-section .section-subtitle {
+  text-align: center; color: #aaa; max-width: 800px; margin: 0 auto 40px; font-size: 1rem; line-height: 1.8;
+}
+.new-job-board {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;
+}
+.new-job-card {
+  position: relative; min-height: 260px; border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+  background-size: cover; background-position: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.new-job-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1;
+}
+.new-job-card:hover {
+  transform: translateY(-10px); box-shadow: 0 10px 40px rgba(255,180,0,0.2);
+}
+.new-job-card .content { position: relative; z-index: 2; }
+.new-job-card .tag {
+  display: inline-block; background: #FFB400; color: #000;
+  padding: 4px 10px; font-size: 0.7rem; font-weight: bold; border-radius: 3px; margin-bottom: 10px; letter-spacing: 0.1em;
+}
+.new-job-card h3 { font-size: 1.3rem; color: #fff; margin: 0 0 10px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+.new-job-card p { font-size: 0.85rem; color: #eee; line-height: 1.6; margin-bottom: 15px; }
+.new-job-card .location { font-size: 0.75rem; color: #FFB400; font-family: 'Roboto Mono', monospace; }
+.job-1 { background-image: url('https://images.unsplash.com/photo-1517976547714-720226d7cdea?q=80&w=2070'); }
+.job-2 { background-image: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2071'); }
+.job-3 { background-image: url('https://images.unsplash.com/photo-1541185934-01b600ea069c?q=80&w=2067'); }
+.job-4 { background-image: url('https://images.unsplash.com/photo-1581822261290-991b38693d1b?q=80&w=2070'); }
+.job-5 { background-image: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=2070'); }
+
+/* === 原有样式继续 === */
+.hero-post{
+  max-width:900px; margin: 40px auto; padding: 30px 20px;
+  border:1px solid rgba(200,164,92,0.3);
+  background:linear-gradient(145deg,rgba(10,10,25,0.9),rgba(20,20,40,0.9));
+  border-radius:12px;text-align:center;position:relative;overflow:hidden;
+}
+.hero-post::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),#a08040,var(--gold));}
+.hero-post h2{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.6rem, 4vw, 2.8rem);color:var(--gold);margin-bottom:20px;text-shadow:0 0 10px rgba(200,164,92,0.5);}
+.hero-post p{font-size:1rem;line-height:1.9;color:#ddd;margin-bottom:15px;}
+.hero-post strong{color:#fff;font-weight:700;}
+
+.hero p.gen-desc{font-size:1rem;color:var(--dim);max-width:600px;margin:0 auto 30px;line-height:1.8;}
+.cta-btn{background:linear-gradient(135deg,var(--gold),#a08040);color:#000;padding:14px 35px;border:none;font-size:1rem;font-weight:700;cursor:pointer;border-radius:4px;transition:transform .2s; touch-action: manipulation;}
+.cta-btn:hover{transform:scale(1.05);}
+
+section{padding:60px 15px;position:relative;z-index:1;}
+.container{max-width:1100px;margin:0 auto;}
+h2{font-size:1.8rem;color:#fff;margin-bottom:20px;}
+.section-intro{color:var(--dim);max-width:700px;margin-bottom:40px;font-size: 0.95rem;}
+
+.manifesto-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px; }
+.card { background:var(--card); border:1px solid rgba(200,164,92,0.1); padding:25px 20px; border-radius:8px; transition:border-color .3s; }
+.card:hover { border-color:var(--gold); }
+.card h3 { color:var(--gold); margin-bottom:10px; font-size:1rem; }
+.card p { color:var(--dim); font-size:0.85rem; line-height:1.6; }
+
+.contact-section {
+  background: rgba(5, 5, 15, 0.9);
+  border-top: 2px solid var(--gold);
+  padding: 50px 15px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+.contact-section h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.contact-section p {
+  color: var(--dim);
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  touch-action: manipulation;
+}
+.contact-btn.mail {
+  background: linear-gradient(135deg, var(--gold), #a08040);
+  color: #000;
+}
+.contact-btn.phone {
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+}
+.contact-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(200, 164, 92, 0.3);
+}
+.copyright {
+  margin-top: 40px;
+  color: #555;
+  font-size: 0.75rem;
+}
+</style>
+</head>
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<nav>
+  <div class="container">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#c8a45c"/><stop offset="100%" style="stop-color:#e8d5a3"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M50 10 L90 90 L50 70 L10 90 Z" fill="url(#goldGrad)" filter="url(#glow)" opacity="0.9"/>
+        <path d="M50 15 L50 85" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="35" stroke="rgba(200,164,92,0.3)" stroke-width="1" fill="none" stroke-dasharray="5,5"/>
+      </svg>
+      <div class="logo-text"><span class="logo-cn">翊龙空天</span><span class="logo-en">YILONGSPACE</span></div>
+    </div>
+    <div class="lang-switch">
+      <button onclick="setLang('zh-CN')">中文</button>
+      <button onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1 data-key="heroTitle">翊龙在此<br><span>直上星渊</span></h1>
+    
+    <!-- ★★★ 核心状态 ★★★ -->
+    <div class="company-status" data-lang="zh-CN">
+      <span class="status-dot"></span>
+      <span class="status-text">创始筹备中 · 诚邀入局</span>
+    </div>
+
+    <!-- 英文版状态 -->
+    <div class="company-status hidden" data-lang="en">
+      <span class="status-dot"></span>
+      <span class="status-text">Founding Stage · Join the Mission</span>
+    </div>
+
+    <div class="slogan-container" data-lang="zh-CN">
+      <div class="slogan-text">科技兴国 · 科技报国 · 科技强国 · 造福人类</div>
+      <div class="sub-slogan">立足华夏 · 汇智全球 · 无问西东</div>
+    </div>
+    <div class="hacker-manifesto hidden" data-lang="en">
+      <ul>
+        <li><strong>We don't need your diploma.</strong></li>
+        <li>We don't care about your nationality.</li>
+        <li>We don't do PowerPoints. We do Hot-Fire tests.</li>
+        <li>If you can solve Navier-Stokes, weld Inconel, or code a flight computer...</li>
+        <li><strong>Let's build the myth of human spaceflight together.</strong></li>
+      </ul>
+    </div>
+    <p class="gen-desc" data-key="heroDesc">
+      当年我们用算盘打出了原子弹，今天我们要用钢铁与火焰追平星舰的差距。<br>
+      翊龙空天扎根中国，面向全球。我们不论国籍肤色，只论谁能造出飞得最高的箭。<br>
+      <strong>发起人</strong>诚意相邀，<strong>共同定义未来，共同创造未来，共同缔造人类航天事业的神话。</strong>
+    </p>
+    <button class="cta-btn" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})" data-key="heroBtn">查看英雄席位</button>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 data-key="manifestoTitle">为何此时？为何翊龙？</h2>
+    <p class="section-intro" data-key="manifestoIntro">伟大的火箭由伟大的人建造，无关国界。我们提供资源，你带来执念。</p>
+    <div class="manifesto-grid">
+      <div class="card"><h3 data-key="m1t">全栈自研</h3><p data-key="m1d">从重型可回收火箭，到对标星链的通信星座。我们不组装零件，我们定义系统。</p></div>
+      <div class="card"><h3 data-key="m2t">核心共建</h3><p data-key="m2d"><strong>发起人</strong>诚意相邀，<strong>共同定义未来，共同创造未来</strong>，不做被动的执行者。</p></div>
+      <div class="card"><h3 data-key="m3t">工程至上</h3><p data-key="m3d">拒绝 PPT 造火箭。我们需要能解决问题的人，而不是擅长汇报的人。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ★★★ 翊龙空天 · 全球英雄准则（含致投资者的信） ★★★ -->
+<section>
+  <div class="hero-principles" data-lang="zh-CN">
+    <h3>【翊龙空天 · 全球英雄准则】</h3>
+    <div class="rule-tags">
+      <span class="tag">国籍不限</span>
+      <span class="tag">性别不限</span>
+      <span class="tag">年龄不限</span>
+      <span class="tag">种族不限</span>
+      <span class="tag">学历不限</span>
+    </div>
+    
+    <!-- 英雄准则正文 -->
+    <p style="text-align:center; font-size:1.2rem; color:#fff; border-bottom: 1px solid rgba(200,164,92,0.2); padding-bottom: 20px; margin-bottom: 20px;">
+      我们心怀家国，赤诚热爱祖国与人民；立足人类共同体，肩负探索星际的全球使命。<br>
+      <span style="color:var(--gold); font-weight:bold; font-size: 1.1em;">
+        据此确立企业最高纲领：科技兴国、科技报国、科技强国、造福人类。
+      </span>
+    </p>
+
+    <p>翊龙寻觅的从来不是标准化的产业螺丝钉，而是能直面研发攻坚、攻坚克难，在技术攻关与项目攻坚中守望相助、携手奋进的同行者与实干英雄。</p>
+    <p>我们恪守<strong>公平平等的用人理念</strong>：不拘籍贯出身、不拘文凭履历，破除固有门槛，坚持<strong>唯才是举、以能定岗</strong>。</p>
+    <p>我们崇尚<strong>独立思考与个性创新</strong>。在这里，<strong>每一位成员的独特想法都将得到充分重视与落地空间</strong>。</p>
+    <p>我们<strong>包容科研试错</strong>，理性看待创新路上的失败。航天探索本就布满未知，<strong>每一次试验失利，都是优化技术参数、迈向航天成功的宝贵积淀</strong>。</p>
+    <p>只要怀揣人类迈向星际的理想，翊龙便敞开平台，任你<strong>充分施展个人天赋与创新构想</strong>；</p>
+    <p>但凡身怀硬核本领、能落地航天技术、兑现工程价值，无论出身境遇，公司皆以诚相待，许你<span class="climax">核心席位与长远荣耀</span>。</p>
+    
+    <!-- ★★★ 致投资者的信 ★★★ -->
+    <div class="investor-letter">
+      <h4>【致全球投资者的一封家书】</h4>
+      <p>尊敬的各位同仁、各位投资人：</p>
+      <p>展信舒颜，敬颂时祺。</p>
+      <p>今日提笔致信，并非推介一场普通的商业融资，而是诚挚邀约同路之人，共赴一场关乎国家空天格局、关乎未来万亿赛道的长期事业。</p>
+      <p>回望共和国的奋斗征程，从“两弹一星”筚路蓝缕的奠基，到今日中国航天的逐梦九天，一代代人前赴后继，方才守住大国空天安全的根基。时至今日，太空早已是大国博弈的终极疆域，是空天科技、商业航天、星际资源竞争的核心主战场。</p>
+      <p>商业航天不再是遥远的科幻概念，而是全球资本重仓、国家战略扶持、具备确定性爆发周期的超级赛道。但我们必须正视：国内可复用运载、低成本空天运输、海上柔性发射体系，仍存在巨大的国产化空白与技术代差。</p>
+      <p>正因如此，翊龙空天应运而生。</p>
+      <p>我们立足自主可控的空天运输技术体系，不走复刻模仿的老路，专注打造属于中国本土、低成本、高可靠、可规模化商用的新一代运载与空天发射系统。我们的愿景，不止追赶国际前沿，更要打破海外技术垄断，构建中国人自己的商业空天基础设施。</p>
+      <p>伟大的事业，从来都是顶尖技术、极致勇气、长期资本三者共生的结果。</p>
+      <p>所以我们寻觅的，从来不是逐利而来的财务投资者，而是心怀家国、远见长线、敢赌中国空天未来的事业合伙人。</p>
+      <p>资本是产业的燃料，时代是奋斗的底色。您投入的每一份资金，都将真实落地于核心技术迭代、工程样机研发、发射体系搭建、专利壁垒构建；您交付的每一份信任，都将转化为国产火箭的腾空烈焰、自主星网的璀璨星光、中国商业航天的全新话语权。</p>
+      <p>投资翊龙，是一份商业布局，更是一份时代资产、一份民族底气。</p>
+      <p>不同于短期套利的风口项目，商业航天是长周期、高壁垒、强政策、万亿增量的顶级赛道。随着低空经济、卫星互联网、深空探测、商业发射市场化落地，未来将诞生千亿级企业、万亿级产业集群。我们将以硬核技术构建护城河，以商业化落地保障投资收益，以持续迭代的工程能力，兑现技术价值与商业价值的双重增长。</p>
+      <p>我们始终坚信：最长久的商业回报，一定扎根于最厚重的时代使命。</p>
+      <p>在此，翊龙空天郑重承诺：我们将以极致严谨的匠人态度、透明合规的治理体系、务实落地的工程节奏，不负每一份资本托付、不负每一份时代信任。让每一笔投入，既有确定性的商业回报，更有家国同行的价值尊严。</p>
+      <p>未来数年，当国产可复用火箭高频入轨、当海上发射体系常态化商用、当中国足迹迈向深空星海，我们与所有投资人，都将是这场大国空天崛起的亲历者、建设者、受益者。</p>
+      <p>愿以科技为炬，以资本为翼，汇聚天下同道，助中华巨龙腾飞九天，共拓星海疆域，共享时代红利！</p>
+      <p style="text-align:right; margin-top:30px; font-weight:bold;">翊龙空天 敬上</p>
+    </div>
+
+    <!-- ★★★ 新增：时代窗口 · 紧急动员 ★★★ -->
+    <div>
+      <h4>【时代窗口 · 紧急动员】</h4>
+      <p><strong>为何是现在？因为窗口正在关闭。</strong></p>
+      <p>放眼当下，全球商业航天已进入“大分流”时刻。SpaceX 的星舰在疯狂迭代，国内友商紧锣密鼓排队冲刺 IPO。这不是温和的竞赛，这是<strong>“剩者为王”的血腥洗牌</strong>。资本市场的耐心有限，未来 24 个月，将是决定谁留在牌桌上的最后窗口期。</p>
+      <p>翊龙空天选择此刻入局，正是因为<strong>“筹备”即是“占位”</strong>。我们避开了盲目的烧钱试错，直接站在巨人的肩膀上整合资源。现在的我们，正处于“低估值、高潜力”的黄金拐点——技术路线已通，只待点火。</p>
+      <p>
+        <strong>我们需要投资者拿出“赌国运”的魄力。</strong>此刻入局，即是掌握先机；待局势明朗，便是追高入场。<br>
+        <strong>我们需要技术大牛拿出“造两弹一星”的执念。</strong>此刻加入，即是共创神话；待体系完备，便难寻此般机遇。
+      </p>
+      <p class="final-pitch">
+        “天下武功，唯快不破。”<br>
+        资金与技术，缺一不可。这是一场与时间的赛跑，也是一次改写格局的机会。<br>
+        诸君，莫等闲，白了少年头，空悲切。
+      </p>
+    </div>
+
+    <p class="quote">“以此寸心寄华夏，且将岁月赠山河。”</p>
+  </div>
+
+  <div class="hero-principles hidden" data-lang="en">
+    <h3>[YilongSpace · Global Hero Principles]</h3>
+    <div class="rule-tags">
+      <span class="tag">Nationality: Unlimited</span>
+      <span class="tag">Gender: Unlimited</span>
+      <span class="tag">Age: Unlimited</span>
+      <span class="tag">Race: Unlimited</span>
+      <span class="tag">Degree: Unlimited</span>
+    </div>
+    <p style="text-align:center; font-size:1.2rem; color:#fff; border-bottom: 1px solid rgba(200,164,92,0.2); padding-bottom: 20px; margin-bottom: 20px;">
+      We deeply love our motherland and its people.<br>
+      Likewise, we are a part of humanity.<br>
+      <span style="color:var(--gold); font-weight:bold;">Therefore, YilongSpace is guided by the creed: "Revitalize, Serve, and Strengthen the Nation through Science, and Benefit Mankind."</span>
+    </p>
+    <p>YilongSpace is not looking for employees; we are looking for <span class="climax">Heroes</span> who can stand shoulder-to-shoulder amidst fire and thunder.</p>
+    <p>We believe in <strong>absolute fairness and equality</strong>. No passport filters, no degree ceilings—<strong>Come as you are, from anywhere.</strong></p>
+    <p>We celebrate <strong>Freedom</strong>, we celebrate <strong>Individuality</strong>, we celebrate being <strong>Different</strong>.</p>
+    <p>Here, <strong>every individual's creativity is unconditionally respected</strong>. Great rockets are never born from compliant reporting.</p>
+    <p>We <strong>respect innovation, and we respect failure</strong>. Yilong allows trial and error, allows "unorthodox" thinking. <strong>Because every failure is a necessary step towards orbital data.</strong></p>
+    <p>As long as you share the same aspiration for <strong>Humanity to walk out of Earth</strong>, Yilong provides the grandest stage for you to <strong>fully unleash your talent and wildest imagination</strong>.</p>
+    <p>If you can turn ten thousand tons of thrust into reality, even if all you carry is your skill, we welcome you as a founding hero, <strong>together creating the myth of human spaceflight.</strong></p>
+    <p class="quote">"Dedicate this heart to the nation, dedicate these years to the stars."</p>
+  </div>
+</section>
+
+<!-- ★★★ 黄金台 · 全球招贤令（最终版） ★★★ -->
+<section class="hero-post" data-lang="zh-CN">
+  <h2 data-key="heroPostTitle">【黄金台 · 全球招贤令】</h2>
+  <p data-key="heroPostDesc">
+    <strong>筑黄金高台，聚四海英才，携手铸造国产重型空天重器。</strong><br><br>
+    面向全球广纳贤才，不问国籍出身、学历履历。<br><br>
+    但凡坐拥<strong>万吨级巨型运载火箭原创颠覆性技术构想</strong>，<br>
+    或是手握<strong>可重塑全球商业航天产业的创新落地方案</strong>，<br>
+    翊龙空天以国士之礼相待，聘任核心联合创始人。<br><br>
+    我们不需要墨守规章、被动执行的从业者，<br>
+    只寻觅敢于突破技术瓶颈、挑战工程物理极限的<strong>“深空侠客”</strong>。<br><br>
+    <strong>发起人</strong>诚意相邀，<strong>共同定义未来，共同创造未来，共同缔造人类航天事业的神话。</strong><br>
+    身怀擎天奇策，共启星海宏图。<br>
+    以一腔热忱铸箭，以毕生理想探宇，<br>
+    并肩开拓星际疆域，将人类的足迹迈向浩瀚深空。
+  </p>
+</section>
+
+<!-- ==================== 新增：招聘岗位模块 ==================== -->
+<section id="new-job-section">
+  <h2>【 翊龙 · 全球群英榜 】</h2>
+  <p class="section-subtitle">
+    拒绝 PPT 造车，这里只有热试车的轰鸣。<br>
+    我们不看你的简历有多厚，只看你能否驯服这万吨推力。
+  </p>
+  
+  <div class="new-job-board">
+    <div class="new-job-card job-1">
+      <div class="content">
+        <span class="tag">NO.001 · 核心共建</span>
+        <h3>重型运载火箭总师</h3>
+        <p>负责万吨级推力火箭总体设计。你需要对结构、气动、弹道有绝对掌控力。</p>
+        <div class="location">坐标：中国 · 总部基地</div>
+      </div>
+    </div>
+    <div class="new-job-card job-2">
+      <div class="content">
+        <span class="tag">NO.002 · 核心共建</span>
+        <h3>液体火箭发动机专家</h3>
+        <p>深低温液氧甲烷/液氢发动机研发。解决燃烧不稳定性，驯服这头野兽。</p>
+        <div class="location">坐标：试车台 · 戈壁</div>
+      </div>
+    </div>
+    <div class="new-job-card job-3">
+      <div class="content">
+        <span class="tag">NO.003 · 核心共建</span>
+        <h3>飞行控制算法架构师</h3>
+        <p>编写飞控代码，确保火箭在等离子黑障中依然听命于算法。</p>
+        <div class="location">坐标：指控中心</div>
+      </div>
+    </div>
+    <div class="new-job-card job-4">
+      <div class="content">
+        <span class="tag">NO.004 · 核心共建</span>
+        <h3>航天制造工艺大师</h3>
+        <p>精通 Inconel 高温合金焊接，熟悉搅拌摩擦焊与增材制造工艺。</p>
+        <div class="location">坐标：智能制造车间</div>
+      </div>
+    </div>
+    <div class="new-job-card job-5">
+      <div class="content">
+        <span class="tag">NO.005 · 核心共建</span>
+        <h3>卫星星座系统工程师</h3>
+        <p>对标 Starlink，构建下一代低轨通信网络，解决相控阵天线与激光链路。</p>
+        <div class="location">坐标：全球组网</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ==================== 新增结束 ==================== -->
+
+<section id="apply">
+  <div class="container">
+    <h2 data-key="formTitle">投递你的简历</h2>
+    <p class="section-intro" data-key="formIntro">不需要客套话，请直接告诉我们你曾解决过的最难的问题。邮件也会同时抄送发起人。</p>
+    <div class="form-wrap">
+      <a href="mailto:huanglong@88.com?subject=【翊龙空天-英雄帖】加入申请&body=您好，我是翊龙空天的潜在共建者。%0D%0A%0D%0A【我曾解决过的最难的问题】：%0D%0A%0D%0A【意向岗位】：%0D%0A%0D%0A【一句话证明我是你们找的人】：%0D%0A%0D%0A期待您的回复。" class="submit-btn" style="display:block; text-align:center; text-decoration:none;">发送申请 (唤起邮件客户端)</a>
+      <p style="text-align:center; margin-top:15px; font-size:0.8rem; color:var(--dim);">点击上方按钮，将自动打开您的邮件客户端（Outlook/Foxmail等），内容已预填，不乱码。</p>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section">
+  <h2>【联系翊龙】</h2>
+  <p>若您有颠覆性的技术方案，请直接联络。</p>
+  <div class="contact-buttons">
+    <a href="mailto:huanglong@88.com" class="contact-btn mail">📧 huanglong@88.com</a>
+    <a href="tel:13581955881" class="contact-btn phone">📞 13581955881</a>
+  </div>
+  <div class="copyright">© 2026 翊龙空天 (YilongSpace). All Rights Reserved.</div>
+</div>
+
+<script>
+const translations = {
+  "zh-CN": {
+    heroTitle: "翊龙在此<br><span>直上星渊</span>",
+    heroDesc: "当年我们用算盘打出了原子弹，今天我们要用钢铁与火焰追平星舰的差距。<br>翊龙空天扎根中国，面向全球。我们不论国籍肤色，只论谁能造出飞得最高的箭。<br><strong>发起人</strong>诚意相邀，<strong>共同定义未来，共同创造未来，共同缔造人类航天事业的神话。</strong>",
+    heroBtn: "查看英雄席位", manifestoTitle: "为何此时？为何翊龙？", manifestoIntro: "伟大的火箭由伟大的人建造，无关国界。我们提供资源，你带来执念。",
+    m1t: "全栈自研", m1d: "从重型可回收火箭，到对标星链的通信星座。我们不组装零件，我们定义系统。",
+    m2t: "核心共建", m2d: "<strong>发起人</strong>诚意相邀，<strong>共同定义未来，共同创造未来</strong>，不做被动的执行者。",
+    m3t: "工程至上", m3d: "拒绝 PPT 造火箭。我们需要能解决问题的人，而不是擅长汇报的人。",
+    heroPostTitle: "【黄金台 · 全球招贤令】", 
+    heroPostDesc: "<strong>筑黄金高台，聚四海英才，携手铸造国产重型空天重器。</strong><br><br>面向全球广纳贤才，不问国籍出身、学历履历。<br><br>但凡坐拥<strong>万吨级巨型运载火箭原创颠覆性技术构想</strong>，<br>或是手握<strong>可重塑全球商业航天产业的创新落地方案</strong>，<br>翊龙空天以国士之礼相待，聘任核心联合创始人。<br><br>我们不需要墨守规章、被动执行的从业者，<br>只寻觅敢于突破技术瓶颈、挑战工程物理极限的<strong>“深空侠客”</strong>。<br><br><strong>发起人</strong>诚意相邀，<strong>共同定义未来，共同创造未来，共同缔造人类航天事业的神话。</strong><br>身怀擎天奇策，共启星海宏图。<br>以一腔热忱铸箭，以毕生理想探宇，<br>并肩开拓星际疆域，将人类的足迹迈向浩瀚深空。",
+    formTitle: "投递你的简历", formIntro: "不需要客套话，请直接告诉我们你曾解决过的最难的问题。邮件也会同时抄送发起人。"
+  },
+  "en": {
+    heroTitle: "The Dragon Spreads Its Wings<br><span>To The Stars</span>",
+    heroDesc: "We built the atomic bomb with abacuses; today, we bridge the gap with steel and fire.<br>Based in China, open to the world. We don't care about your passport; we care about how much thrust you can deliver.<br>Initiator invites you to <strong>define and create the future together, building the myth of human spaceflight.</strong>",
+    heroBtn: "View Positions", manifestoTitle: "Why Now? Why YilongSpace?", manifestoIntro: "Great rockets are built by great people, regardless of borders. We provide the resources, you bring the obsession.",
+    m1t: "Full Stack", m1d: "From heavy-lift reusable rockets to Starlink-class constellations. We don't assemble parts; we define systems.",
+    m2t: "Core Partnership", m2d: "Initiator invites you to <strong>define and create the future together</strong>, not to be passive executors.",
+    m3t: "Engineering First", m3d: "No PowerPoint rockets. We need problem solvers, not reporters.",
+    heroPostTitleEn: "[YilongSpace · Global Heroes]", heroPostDescEn: "<strong>[Global Hero Decree]</strong><br><br>We invite talents worldwide to co-create the future of super-heavy launch vehicles.<br><br>No matter where you are, if you have <strong>disruptive concepts for rockets with total thrust above 10,000 tons</strong>,<br>or hold major reform plans that could reshape the space industry,<br>YilongSpace will treat you as a national scholar and welcome you as a core co-founder.<br><br>We don't need followers of rules; we need <strong>'Deep Space Rangers'</strong> who dare to challenge the physical limits.<br>Initiator invites you to <strong>define and create the future together, building the myth of human spaceflight.</strong><br>Come, let us together leave humanity's footprint in the deepest reaches of the universe.",
+    formTitle: "Send Your Resume", formIntro: "No fluff needed. Tell us directly about the hardest problem you've ever solved. The email will also be CC'd to the initiator."
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('hidden', el.getAttribute('data-lang') !== lang);
+  });
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (translations[lang][key]) el.innerHTML = translations[lang][key];
+  });
+}
+
+// === 优化后的银河背景动画（性能模式） ===
+const canvas = document.getElementById('galaxy');
+const ctx = canvas.getContext('2d');
+let stars = [];
+const starCount = window.innerWidth < 768 ? 300 : 800;
+const starColors = ['rgba(255, 255, 220, ALPHA)', 'rgba(255, 220, 180, ALPHA)', 'rgba(180, 220, 255, ALPHA)'];
+
+function initUniverse() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  stars = [];
+  for (let i = 0; i < starCount; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.2 + 0.2,
+      d: Math.random() * 0.3,
+      alpha: Math.random() * 0.5 + 0.3,
+      color: starColors[Math.floor(Math.random() * starColors.length)]
+    });
+  }
+}
+
+function drawUniverse() {
+  ctx.fillStyle = "#010108";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  stars.forEach(s => {
+    ctx.fillStyle = s.color.replace('ALPHA', s.alpha);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+    
+    s.y += s.d;
+    if (s.y > canvas.height) {
+      s.y = 0;
+      s.x = Math.random() * canvas.width;
+    }
+  });
+  
+  requestAnimationFrame(drawUniverse);
+}
+
+let resizeTimeout;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(initUniverse, 200);
+});
+
+initUniverse();
+drawUniverse();
+setLang('zh-CN');
+</script>
+</body>
+</html>
